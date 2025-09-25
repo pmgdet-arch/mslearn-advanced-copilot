@@ -18,3 +18,9 @@ def test_cities_spain():
     response = client.get("/countries/Spain/cities")
     assert response.status_code == 200
     assert response.json() == ["Seville"]
+    def test_cities_spain():
+        response = client.get("/countries/Spain/cities")
+        assert response.status_code == 200
+        assert isinstance(response.json(), list)
+        # Optionally, check for expected cities if known:
+        # assert "Seville" in response.json()

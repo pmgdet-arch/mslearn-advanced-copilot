@@ -44,3 +44,9 @@ def monthly_average(country: str, city: str, month: str):
 openapi_schema = app.openapi()
 with open(join(wellknown_path, "openapi.json"), "w") as f:
     json.dump(openapi_schema, f)
+
+    @app.get('/countries/{country}/cities')
+    def get_cities(country: str):
+        if country not in data:
+            return []
+        return list(data[country].keys())
