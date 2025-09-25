@@ -12,6 +12,11 @@ historical_data = join(current_dir, "weather.json")
 app = FastAPI()
 app.mount("/.well-known", StaticFiles(directory=wellknown_path), name="static")
 
+@app.get('/countries/{country}/cities')
+def cities(country: str):
+    if country not in data:
+        return []
+    return list(data[country].keys())
 
 # load historical json data and serialize it:
 with open(historical_data, "r") as f:
